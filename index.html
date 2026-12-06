@@ -1,0 +1,1261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免费电影大全正片_在线正片片库_高清电影正片分类</title>
+<meta name="description" content="免费电影大全正片提供华语与海外正片片库，按类型、年份、地区检索完整版电影，含精选片单、更新动态、评分对比与观影顺序指南，适合想在线找正片资源与选片依据的观众。">
+<meta name="keywords" content="正片片库,高清电影分类,华语正片,海外电影,完整版影片">
+<style>
+:root{
+  --bg:#0d1117;
+  --bg-2:#131a24;
+  --panel:#161f2b;
+  --panel-2:#1c2735;
+  --line:#26323f;
+  --line-soft:#1f2937;
+  --text:#e8eef5;
+  --text-2:#9fb0c2;
+  --text-3:#71839a;
+  --brand:#3fa9f5;
+  --brand-2:#5fd0c0;
+  --accent:#f5a623;
+  --accent-2:#e2574c;
+  --radius:12px;
+  --radius-sm:8px;
+  --shadow:0 6px 24px rgba(0,0,0,.35);
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sticky-h:104px;
+  --maxw:1320px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--font);background:var(--bg);color:var(--text);
+  line-height:1.7;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1000px 500px at 80% -10%,rgba(63,169,245,.10),transparent 60%),
+                   radial-gradient(800px 400px at 0% 10%,rgba(95,208,192,.06),transparent 60%);
+  background-repeat:no-repeat;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700}
+p{margin:0 0 12px}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:4px}
+
+/* ===== 吸顶公告条 ===== */
+.announce{
+  position:sticky;top:0;z-index:60;
+  background:linear-gradient(90deg,#12314a,#0f2337 60%,#122a3d);
+  border-bottom:1px solid var(--line);
+  font-size:13px;color:#cfe4f7;
+}
+.announce-inner{
+  max-width:var(--maxw);margin:0 auto;padding:8px 20px;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.announce .dot{
+  width:7px;height:7px;border-radius:50%;background:var(--brand-2);
+  box-shadow:0 0 0 3px rgba(95,208,192,.18);flex:none;
+}
+.announce strong{color:#fff;font-weight:600}
+.announce .ann-links{display:flex;gap:14px;margin-left:auto;flex-wrap:wrap}
+.announce .ann-links a{color:#9fd3ff;border-bottom:1px dashed rgba(159,211,255,.4)}
+.announce .ann-links a:hover{color:#fff}
+
+/* ===== 吸顶页头 ===== */
+.header{
+  position:sticky;top:36px;z-index:55;
+  background:rgba(13,17,23,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:var(--maxw);margin:0 auto;padding:12px 20px;
+  display:flex;align-items:center;gap:22px;
+}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand-mark{width:38px;height:38px;flex:none}
+.brand-text{display:flex;flex-direction:column;line-height:1.2}
+.brand-text .name{font-size:17px;font-weight:800;letter-spacing:.5px}
+.brand-text .sub{font-size:11px;color:var(--text-3);letter-spacing:1.5px}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:6px}
+.nav a{
+  font-size:14px;color:var(--text-2);padding:7px 11px;border-radius:8px;
+  transition:.18s;
+}
+.nav a:hover{color:#fff;background:var(--panel-2)}
+.header-tools{display:flex;align-items:center;gap:10px;margin-left:auto}
+.search{
+  display:flex;align-items:center;gap:6px;background:var(--panel);
+  border:1px solid var(--line);border-radius:9px;padding:5px 10px;
+}
+.search input{
+  background:transparent;border:0;color:var(--text);font-size:13px;
+  width:150px;outline:none;
+}
+.search input::placeholder{color:var(--text-3)}
+.search button{
+  background:var(--brand);color:#04121f;border:0;border-radius:6px;
+  font-size:12px;font-weight:700;padding:5px 10px;cursor:pointer;
+}
+.search button:hover{filter:brightness(1.1)}
+.btn-ghost{
+  font-size:13px;color:var(--text-2);border:1px solid var(--line);
+  padding:7px 13px;border-radius:8px;white-space:nowrap;
+}
+.btn-ghost:hover{color:#fff;border-color:var(--brand)}
+
+/* ===== 首屏 ===== */
+.hero{
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{
+  max-width:var(--maxw);margin:0 auto;padding:52px 20px 46px;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;font-size:12px;
+  color:var(--brand-2);border:1px solid rgba(95,208,192,.35);
+  background:rgba(95,208,192,.07);padding:5px 12px;border-radius:999px;
+  letter-spacing:.5px;
+}
+.hero h1{
+  font-size:clamp(28px,3.6vw,44px);letter-spacing:1px;margin:16px 0 14px;
+  background:linear-gradient(96deg,#ffffff,#bcd9f2 55%,#7fd6c8);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-desc{color:var(--text-2);font-size:15px;max-width:540px;margin-bottom:22px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.btn-primary{
+  background:linear-gradient(120deg,var(--brand),#2d8fd6);color:#04121f;
+  font-weight:700;font-size:14px;padding:11px 22px;border-radius:10px;
+  box-shadow:0 6px 18px rgba(63,169,245,.25);
+}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-outline{
+  border:1px solid var(--line);color:var(--text);font-size:14px;
+  padding:11px 22px;border-radius:10px;
+}
+.btn-outline:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.hero-stats{display:flex;gap:26px;flex-wrap:wrap}
+.hero-stats div{display:flex;flex-direction:column}
+.hero-stats b{font-size:20px;color:#fff;font-variant-numeric:tabular-nums}
+.hero-stats span{font-size:12px;color:var(--text-3)}
+.hero-visual{position:relative;min-height:300px}
+.hero-visual svg{width:100%;height:auto;display:block}
+
+/* ===== 布局 ===== */
+.layout{
+  max-width:var(--maxw);margin:0 auto;padding:34px 20px 60px;
+  display:grid;grid-template-columns:176px minmax(0,1fr) 260px;gap:26px;
+  align-items:start;
+}
+.side-left{position:sticky;top:calc(var(--sticky-h) + 14px)}
+.side-right{position:sticky;top:calc(var(--sticky-h) + 14px)}
+main{min-width:0}
+section{scroll-margin-top:calc(var(--sticky-h) + 12px)}
+
+/* ===== 侧栏通用 ===== */
+.side-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;margin-bottom:16px;
+}
+.side-title{
+  font-size:12px;color:var(--text-3);letter-spacing:1.6px;
+  text-transform:uppercase;margin-bottom:10px;font-weight:700;
+}
+.chan-list{display:flex;flex-direction:column;gap:2px}
+.chan-list a{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:14px;color:var(--text-2);padding:8px 10px;border-radius:8px;
+  border-left:2px solid transparent;
+}
+.chan-list a:hover{background:var(--panel-2);color:#fff;border-left-color:var(--brand)}
+.chan-list a .n{font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.rank-list{counter-reset:rk}
+.rank-list li{
+  counter-increment:rk;display:flex;gap:10px;padding:8px 0;
+  border-bottom:1px dashed var(--line-soft);font-size:13.5px;
+}
+.rank-list li:last-child{border-bottom:0}
+.rank-list li::before{
+  content:counter(rk);flex:none;width:20px;height:20px;border-radius:6px;
+  background:var(--panel-2);color:var(--text-3);font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;margin-top:2px;
+}
+.rank-list li:nth-child(1)::before{background:var(--accent-2);color:#fff}
+.rank-list li:nth-child(2)::before{background:var(--accent);color:#241500}
+.rank-list li:nth-child(3)::before{background:#3f6f9e;color:#fff}
+.rank-list li a:hover{color:var(--brand-2)}
+.rank-list .meta{display:block;font-size:11.5px;color:var(--text-3)}
+
+/* ===== 板块通用 ===== */
+.block{margin-bottom:44px}
+.block-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:16px;margin-bottom:18px;padding-bottom:10px;
+  border-bottom:1px solid var(--line);
+}
+.block-head h2{
+  font-size:21px;letter-spacing:.5px;display:flex;align-items:center;gap:10px;
+}
+.block-head h2::before{
+  content:"";width:4px;height:20px;border-radius:2px;
+  background:linear-gradient(180deg,var(--brand),var(--brand-2));
+}
+.block-head .hint{font-size:12.5px;color:var(--text-3);white-space:nowrap}
+.lead{color:var(--text-2);font-size:15px}
+.lead p{margin-bottom:14px}
+.lead strong{color:#fff;font-weight:600}
+.inline-link{color:var(--brand-2);border-bottom:1px dashed rgba(95,208,192,.45)}
+.inline-link:hover{color:#fff}
+
+/* ===== 概览 ===== */
+.overview{
+  background:linear-gradient(160deg,var(--panel),#131c27);
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;
+}
+.overview .lead{font-size:14.8px;line-height:1.85}
+.kw-facts{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px;
+  padding-top:16px;border-top:1px dashed var(--line);
+}
+.kw-facts div{font-size:12.5px;color:var(--text-3)}
+.kw-facts b{display:block;font-size:16px;color:#fff;margin-bottom:2px;font-variant-numeric:tabular-nums}
+
+/* ===== 卡片网格 ===== */
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;min-width:0;
+  transition:.2s;
+}
+.card:hover{border-color:rgba(63,169,245,.5);transform:translateY(-2px);box-shadow:var(--shadow)}
+.card .thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--panel-2)}
+.card .thumb img{width:100%;height:100%;object-fit:cover}
+.card .score{
+  position:absolute;right:8px;top:8px;background:rgba(6,14,22,.82);
+  color:var(--accent);font-size:12px;font-weight:700;padding:3px 8px;
+  border-radius:6px;backdrop-filter:blur(4px);
+}
+.card .body{padding:13px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:15px;letter-spacing:.3px}
+.card h3 a:hover{color:var(--brand-2)}
+.card .type{font-size:11.5px;color:var(--brand-2);letter-spacing:.5px}
+.card .desc{font-size:12.8px;color:var(--text-2);line-height:1.65;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{
+  font-size:11px;color:var(--text-2);background:var(--panel-2);
+  border:1px solid var(--line-soft);padding:2px 8px;border-radius:5px;
+}
+.tag:hover{color:var(--brand-2);border-color:rgba(95,208,192,.4)}
+.card .foot{
+  display:flex;justify-content:space-between;font-size:11.5px;
+  color:var(--text-3);border-top:1px solid var(--line-soft);padding-top:9px;
+}
+
+/* ===== 更新流 ===== */
+.update-list{display:flex;flex-direction:column;gap:2px}
+.update-item{
+  display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;
+  padding:11px 12px;border-radius:var(--radius-sm);border:1px solid transparent;
+}
+.update-item:hover{background:var(--panel);border-color:var(--line)}
+.update-item .ep{
+  font-size:11px;font-weight:700;color:var(--brand-2);
+  background:rgba(95,208,192,.1);border:1px solid rgba(95,208,192,.25);
+  border-radius:6px;padding:5px 0;text-align:center;
+}
+.update-item .t{font-size:14px;font-weight:600}
+.update-item .t a:hover{color:var(--brand-2)}
+.update-item .s{font-size:12.5px;color:var(--text-3);margin-top:1px}
+.update-item .time{font-size:11.5px;color:var(--text-3);white-space:nowrap}
+
+/* ===== 分类入口 ===== */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cat{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;display:flex;flex-direction:column;gap:4px;transition:.18s;
+}
+.cat:hover{border-color:var(--brand);background:var(--panel-2)}
+.cat b{font-size:14.5px}
+.cat span{font-size:11.5px;color:var(--text-3);line-height:1.5}
+.cat .cnt{font-size:11px;color:var(--brand-2);margin-top:2px;font-variant-numeric:tabular-nums}
+
+/* ===== 深度解析 ===== */
+.article{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 28px;
+}
+.article h3{
+  font-size:16.5px;margin:22px 0 10px;color:#fff;
+  padding-left:11px;border-left:3px solid var(--brand);
+}
+.article h3:first-of-type{margin-top:4px}
+.article p{font-size:14.5px;color:var(--text-2);line-height:1.9}
+.article ul{margin:8px 0 16px;display:flex;flex-direction:column;gap:7px}
+.article ul li{
+  font-size:14px;color:var(--text-2);padding-left:16px;position:relative;line-height:1.75;
+}
+.article ul li::before{
+  content:"";position:absolute;left:2px;top:9px;width:5px;height:5px;
+  border-radius:50%;background:var(--brand-2);
+}
+.article ul li b{color:#fff;font-weight:600}
+
+/* ===== 对照面板 ===== */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.compare .col{
+  background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:14px 16px;
+}
+.compare .col h4{font-size:13.5px;color:var(--brand-2);margin-bottom:8px}
+.compare .col p{font-size:13px;color:var(--text-2);margin:0;line-height:1.75}
+
+/* ===== 指南步骤 ===== */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:st}
+.step{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;counter-increment:st;position:relative;
+}
+.step::before{
+  content:counter(st,decimal-leading-zero);font-size:12px;font-weight:800;
+  color:var(--brand);letter-spacing:1px;display:block;margin-bottom:8px;
+}
+.step h4{font-size:14px;margin-bottom:6px}
+.step p{font-size:12.8px;color:var(--text-2);margin:0;line-height:1.7}
+
+/* ===== FAQ ===== */
+.faq{display:flex;flex-direction:column;gap:8px}
+.faq details{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:0 16px;
+}
+.faq details[open]{border-color:rgba(63,169,245,.45);background:var(--panel-2)}
+.faq summary{
+  cursor:pointer;list-style:none;padding:14px 0;font-size:14.5px;font-weight:600;
+  display:flex;justify-content:space-between;gap:14px;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";font-size:17px;color:var(--brand);font-weight:400;flex:none;
+  transition:.2s;
+}
+.faq details[open] summary::after{content:"−"}
+.faq .ans{
+  font-size:13.5px;color:var(--text-2);padding:0 0 15px;line-height:1.8;
+  border-top:1px dashed var(--line);padding-top:12px;margin-top:-2px;
+}
+
+/* ===== 评论 ===== */
+.comments{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmt{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:13px 15px;
+}
+.cmt .who{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.cmt .av{
+  width:26px;height:26px;border-radius:50%;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:#04121f;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+}
+.cmt .nm{font-size:13px;font-weight:600}
+.cmt .tm{font-size:11px;color:var(--text-3);margin-left:auto;white-space:nowrap}
+.cmt p{font-size:13px;color:var(--text-2);margin:0;line-height:1.72}
+.cmt p em{font-style:normal;color:var(--brand-2)}
+
+/* ===== 资讯 ===== */
+.news{display:flex;flex-direction:column;gap:12px}
+.news-item{
+  display:grid;grid-template-columns:132px 1fr;gap:16px;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:.18s;
+}
+.news-item:hover{border-color:rgba(63,169,245,.45)}
+.news-item img{width:100%;height:100%;min-height:88px;object-fit:cover}
+.news-item .nb{padding:13px 16px 13px 0;min-width:0}
+.news-item h4{font-size:14.5px;margin-bottom:5px}
+.news-item h4 a:hover{color:var(--brand-2)}
+.news-item p{font-size:12.8px;color:var(--text-2);margin:0;line-height:1.68}
+.news-item .dt{font-size:11.5px;color:var(--text-3);display:block;margin-bottom:3px}
+
+/* ===== 相关推荐标签索引 ===== */
+.reco{display:flex;flex-wrap:wrap;gap:9px}
+.reco a{
+  font-size:13px;color:var(--text-2);background:var(--panel);
+  border:1px solid var(--line);border-radius:999px;padding:7px 15px;
+  transition:.18s;
+}
+.reco a:hover{color:#04121f;background:var(--brand-2);border-color:var(--brand-2)}
+
+/* ===== 榜单/时间线补充 ===== */
+.timeline{position:relative;padding-left:22px}
+.timeline::before{
+  content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(180deg,var(--brand),rgba(95,208,192,.15));
+  border-radius:2px;
+}
+.tl-item{position:relative;padding:0 0 20px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:-21px;top:7px;width:9px;height:9px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--brand);
+}
+.tl-item .yr{font-size:12px;color:var(--brand-2);font-weight:700;letter-spacing:1px}
+.tl-item h4{font-size:14.5px;margin:2px 0 4px}
+.tl-item p{font-size:12.8px;color:var(--text-2);margin:0;line-height:1.7}
+
+/* ===== 无结果 ===== */
+.no-result{
+  display:none;padding:18px;border:1px dashed var(--line);border-radius:var(--radius);
+  color:var(--text-3);font-size:13.5px;text-align:center;margin-top:14px;
+}
+.no-result.on{display:block}
+.is-hidden{display:none !important}
+
+/* ===== 页尾 ===== */
+.footer{
+  border-top:1px solid var(--line);background:#0a0f15;margin-top:20px;
+}
+.footer-inner{
+  max-width:var(--maxw);margin:0 auto;padding:38px 20px 26px;
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;
+}
+.footer .fbrand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.footer .fbrand .brand-mark{width:32px;height:32px}
+.footer .fbrand b{font-size:16px;letter-spacing:.5px}
+.footer p{font-size:12.8px;color:var(--text-3);line-height:1.8;margin:0}
+.footer h5{font-size:12.5px;color:var(--text-2);letter-spacing:1.4px;margin:0 0 12px}
+.footer ul{display:flex;flex-direction:column;gap:8px}
+.footer ul a{font-size:13px;color:var(--text-3)}
+.footer ul a:hover{color:var(--brand-2)}
+.footer-bottom{
+  border-top:1px solid var(--line-soft);
+  max-width:var(--maxw);margin:0 auto;padding:16px 20px 30px;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:12px;color:var(--text-3);
+}
+
+/* ===== 响应式 ===== */
+@media (max-width:1180px){
+  .layout{grid-template-columns:160px minmax(0,1fr) 232px;gap:20px}
+  .card-grid{grid-template-columns:repeat(2,1fr)}
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:1024px){
+  .layout{grid-template-columns:minmax(0,1fr) 250px}
+  .side-left{display:none}
+  .hero-inner{grid-template-columns:1fr;gap:30px;padding:40px 20px}
+  .hero-visual{min-height:auto;max-width:520px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .header-inner{flex-wrap:wrap;gap:12px}
+  .nav{order:3;width:100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  .nav a{white-space:nowrap}
+  :root{--sticky-h:150px}
+}
+@media (max-width:740px){
+  .layout{grid-template-columns:1fr;padding:24px 16px 48px}
+  .side-right{position:static}
+  .hero h1{font-size:27px}
+  .card-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:1fr 1fr}
+  .kw-facts{grid-template-columns:1fr 1fr}
+  .comments{grid-template-columns:1fr}
+  .compare{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .news-item{grid-template-columns:1fr}
+  .news-item img{min-height:130px;max-height:160px}
+  .news-item .nb{padding:0 15px 14px}
+  .article{padding:20px 18px}
+  .footer-inner{grid-template-columns:1fr;gap:22px}
+  .header-tools{width:100%}
+  .search{flex:1}
+  .search input{width:100%}
+  .announce-inner{font-size:12px}
+  .announce .ann-links{margin-left:0;width:100%}
+  .update-item{grid-template-columns:40px 1fr;gap:10px}
+  .update-item .time{grid-column:2;font-size:11px}
+  :root{--sticky-h:168px}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<!-- 吸顶公告条 -->
+<div class="announce" role="region" aria-label="站点动态">
+  <div class="announce-inner">
+    <span class="dot" aria-hidden="true"></span>
+    <span><strong>本周新增 86 部正片</strong> · 11 月院线新片《雾港三号》高清版已上线，支持 1080P 完整播放</span>
+    <div class="ann-links">
+      <a href="#updates">更新日历</a>
+      <a href="#rank">周榜第 47 期</a>
+    </div>
+  </div>
+</div>
+
+<!-- 吸顶页头 -->
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="免费电影大全正片 首页">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3fa9f5"/>
+            <stop offset="1" stop-color="#5fd0c0"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="8" width="44" height="32" rx="7" fill="none" stroke="url(#lg1)" stroke-width="2.4"/>
+        <path d="M2 16h44M2 32h44" stroke="url(#lg1)" stroke-width="1.2" opacity=".55"/>
+        <path d="M11 8v8M20 8v8M29 8v8M38 8v8M11 32v8M20 32v8M29 32v8M38 32v8" stroke="url(#lg1)" stroke-width="1.6" opacity=".7"/>
+        <path d="M20 19.5v9l8-4.5z" fill="url(#lg1)"/>
+      </svg>
+      <span class="brand-text">
+        <span class="name">免费电影大全正片</span>
+        <span class="sub">FULL MOVIE LIBRARY</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主题导航">
+      <a href="#overview">片库概览</a>
+      <a href="#picks">精选片单</a>
+      <a href="#updates">更新动态</a>
+      <a href="#cats">分类检索</a>
+      <a href="#deep">深度解析</a>
+      <a href="#guide">观影指南</a>
+      <a href="#faq">常见问答</a>
+      <a href="#comments">影迷评论</a>
+      <a href="#news">正片资讯</a>
+      <a href="#rank">热度榜</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <input id="searchInput" type="search" placeholder="搜索片名 / 类型" aria-label="搜索片名或类型">
+        <button id="searchBtn" type="button">查找</button>
+      </div>
+      <a class="btn-ghost" href="#picks">开始选片</a>
+    </div>
+  </div>
+</header>
+
+<!-- 首屏 -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-tag">正片片库 · 完整版 · 高清播放</span>
+      <h1>免费电影大全正片</h1>
+      <p class="hero-desc">从华语犯罪片到欧洲文艺长片，按类型、年份、地区整理可观看的完整版电影。这里提供片单依据、评分对比与更新节奏说明，帮你决定今晚看哪一部，而不是在列表里反复划动。</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#picks">浏览精选片单</a>
+        <a class="btn-outline" href="#cats">按类型检索</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>12,480</b><span>在库正片</span></div>
+        <div><b>86</b><span>本周新增</span></div>
+        <div><b>4.6</b><span>片库均分</span></div>
+        <div><b>38</b><span>类型频道</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <svg viewBox="0 0 520 340" role="img" aria-label="片库播放界面示意图">
+        <defs>
+          <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#12293c"/>
+            <stop offset="1" stop-color="#0e1a26"/>
+          </linearGradient>
+          <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#3fa9f5"/>
+            <stop offset="1" stop-color="#5fd0c0"/>
+          </linearGradient>
+        </defs>
+        <rect x="30" y="18" width="360" height="222" rx="14" fill="url(#scr)" stroke="#26323f" stroke-width="1.5"/>
+        <rect x="30" y="18" width="360" height="28" rx="14" fill="#16232f"/>
+        <circle cx="50" cy="32" r="4" fill="#e2574c"/>
+        <circle cx="64" cy="32" r="4" fill="#f5a623"/>
+        <circle cx="78" cy="32" r="4" fill="#5fd0c0"/>
+        <rect x="52" y="64" width="150" height="10" rx="5" fill="#2c3f52"/>
+        <rect x="52" y="84" width="98" height="8" rx="4" fill="#22313f"/>
+        <g opacity=".9">
+          <rect x="52" y="110" width="100" height="66" rx="8" fill="#1b2b39" stroke="#2c3f52"/>
+          <rect x="162" y="110" width="100" height="66" rx="8" fill="#1b2b39" stroke="#2c3f52"/>
+          <rect x="272" y="110" width="100" height="66" rx="8" fill="#1b2b39" stroke="#2c3f52"/>
+          <path d="M96 133v20l16-10z" fill="url(#bar)"/>
+          <path d="M206 133v20l16-10z" fill="#2c4a5f"/>
+          <path d="M316 133v20l16-10z" fill="#2c4a5f"/>
+        </g>
+        <rect x="52" y="192" width="320" height="6" rx="3" fill="#1e2c39"/>
+        <rect x="52" y="192" width="212" height="6" rx="3" fill="url(#bar)"/>
+        <circle cx="264" cy="195" r="7" fill="#5fd0c0"/>
+        <g>
+          <rect x="300" y="252" width="190" height="70" rx="12" fill="#16232f" stroke="#26323f"/>
+          <circle cx="330" cy="287" r="15" fill="#1e3143" stroke="#3fa9f5" stroke-width="1.4"/>
+          <path d="M325 280v14l10-7z" fill="#3fa9f5"/>
+          <rect x="356" y="272" width="112" height="9" rx="4" fill="#2c3f52"/>
+          <rect x="356" y="290" width="76" height="7" rx="3" fill="#22313f"/>
+          <rect x="356" y="304" width="94" height="6" rx="3" fill="#1e2c39"/>
+        </g>
+        <g stroke="#2f5f7a" stroke-width="1.2" opacity=".6" fill="none">
+          <path d="M410 40l30 22-30 22"/>
+          <path d="M452 62h34"/>
+        </g>
+        <circle cx="452" cy="132" r="26" fill="none" stroke="#5fd0c0" stroke-width="1.4" opacity=".5"/>
+        <circle cx="452" cy="132" r="12" fill="none" stroke="#5fd0c0" stroke-width="1.4" opacity=".35"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 主体布局：三栏门户 -->
+<div class="layout">
+
+  <!-- 左频道索引 -->
+  <aside class="side-left" aria-label="频道索引">
+    <div class="side-card">
+      <div class="side-title">类型频道</div>
+      <nav class="chan-list">
+        <a href="#cats">犯罪悬疑 <span class="n">1,842</span></a>
+        <a href="#cats">华语剧情 <span class="n">1,570</span></a>
+        <a href="#cats">科幻灾难 <span class="n">1,106</span></a>
+        <a href="#cats">日韩正片 <span class="n">968</span></a>
+        <a href="#cats">欧洲文艺 <span class="n">742</span></a>
+        <a href="#cats">动画长片 <span class="n">634</span></a>
+        <a href="#cats">动作冒险 <span class="n">1,288</span></a>
+        <a href="#cats">纪录电影 <span class="n">421</span></a>
+        <a href="#cats">喜剧爱情 <span class="n">1,015</span></a>
+        <a href="#cats">修复经典 <span class="n">376</span></a>
+      </nav>
+    </div>
+    <div class="side-card">
+      <div class="side-title">站内入口</div>
+      <nav class="chan-list">
+        <a href="#picks">本周片单</a>
+        <a href="#updates">更新动态</a>
+        <a href="#guide">观影指南</a>
+        <a href="#faq">选片问答</a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- 主内容 -->
+  <main>
+
+    <!-- 1 概览 -->
+    <section class="block" id="overview">
+      <div class="block-head">
+        <h2>片库概览：正片都包含哪些方向</h2>
+        <span class="hint">2026 年 11 月 29 日整理</span>
+      </div>
+      <div class="overview">
+        <div class="lead">
+          <p>所谓<strong>正片</strong>，指的是去掉预告、花絮、删减片段之后的完整放映版本，时长通常在 90 到 180 分钟之间。一个可用的<strong>免费电影大全正片</strong>片库，价值不在于条目数量，而在于每条是否标注了清晰的版本信息：片长、画幅、语言、是否含中文字幕、是否为导演剪辑版。观众真正会踩的坑，往往是把预告片当成正片点开，或者看到的是 90 分钟删减版。</p>
+          <p>当前片库按内容方向大致分为几类。第一类是<strong>强叙事类型片</strong>，包括犯罪悬疑、动作冒险、科幻灾难，这类片子的正片时长稳定，版本争议小。第二类是<strong>作者性剧情片</strong>，华语与欧洲文艺片居多，同一部作品常有 118 分钟院线版与 142 分钟导演版并存，选版本比选片子更关键。第三类是<strong>修复经典</strong>，黑白转彩色、4K 重扫、原声重混，正片内容不变但视听体验差异明显。第四类是<strong>动画长片与纪录电影</strong>，前者要看配音版本，后者要看素材完整度。</p>
+          <p>近一年值得关注的具体方向包括：华语犯罪片在 2025 年后进入密集产出期，<em>《雾港三号》</em>、<em>《深水回声》</em>一类的双线叙事作品数量上升；日韩正片则集中在家庭题材与法庭题材；欧洲文艺片方面，修复版重映成为稳定供给。理解这些方向，能让你在片库里少走弯路。</p>
+        </div>
+        <div class="kw-facts">
+          <div><b>12,480</b>在库正片总数</div>
+          <div><b>96%</b>标注完整片长</div>
+          <div><b>38</b>类型细分频道</div>
+          <div><b>日均 12</b>部新增正片</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 精选卡片 -->
+    <section class="block" id="picks">
+      <div class="block-head">
+        <h2>精选片单：值得先看的九部正片</h2>
+        <span class="hint">按版本完整度与口碑排序</span>
+      </div>
+      <div class="card-grid" id="pickGrid">
+
+        <article class="card">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/wugang3hao12/400/300" width="400" height="300" loading="lazy" alt="雾港三号正片封面：雨夜港口与两辆交错的货车">
+            <span class="score">8.4</span>
+          </div>
+          <div class="body">
+            <span class="type">犯罪悬疑 · 华语 · 2026</span>
+            <h3>雾港三号</h3>
+            <p class="desc">两条时间线在第七码头交汇，前半段靠监控画面与对讲机音效推进，后半段才给出一句完整解释。128 分钟正片，没有多余旁白。</p>
+            <div class="tags"><span class="tag">双线叙事</span><span class="tag">港口犯罪</span><span class="tag">导演剪辑版</span></div>
+            <div class="foot"><span>片长 128 分钟</span><span>3.2 万人标记</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/shenshuihui07/400/300" width="400" height="300" loading="lazy" alt="深水回声正片封面：潜水员在浑浊水下打捞金属箱">
+            <span class="score">8.1</span>
+          </div>
+          <div class="body">
+            <span class="type">犯罪悬疑 · 华语 · 2025</span>
+            <h3>深水回声</h3>
+            <p class="desc">水库打捞案牵出十年前的旧账。全片大量水下实拍，正片 116 分钟，含 6 分钟无对白潜水段落，是近年少见肯把节奏放慢的类型片。</p>
+            <div class="tags"><span class="tag">水下实拍</span><span class="tag">旧案重启</span><span class="tag">慢节奏</span></div>
+            <div class="foot"><span>片长 116 分钟</span><span>2.7 万人标记</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/beiji1611/400/300" width="400" height="300" loading="lazy" alt="北纬十六度正片封面：海上钻井平台与极夜天色">
+            <span class="score">7.9</span>
+          </div>
+          <div class="body">
+            <span class="type">科幻灾难 · 华语 · 2026</span>
+            <h3>北纬十六度</h3>
+            <p class="desc">钻井平台失联七十二小时，救援队发现故障源头不是设备。正片 134 分钟，第三幕有长达 19 分钟的连续长镜头，建议大屏观看。</p>
+            <div class="tags"><span class="tag">海上平台</span><span class="tag">长镜头</span><span class="tag">硬科幻</span></div>
+            <div class="foot"><span>片长 134 分钟</span><span>4.1 万人标记</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/dongjingpiaoliu22/400/300" width="400" height="300" loading="lazy" alt="东京漂流法庭正片封面：雨中的日本地方法院台阶">
+            <span class="score">8.6</span>
+          </div>
+          <div class="body">
+            <span class="type">日韩正片 · 日本 · 2025</span>
+            <h3>东京漂流法庭</h3>
+            <p class="desc">一名被解雇的翻译员在法庭上为自己辩护。全片七成戏份在法庭内，正片 141 分钟，台词密度高，字幕组版本与本片轨差异明显。</p>
+            <div class="tags"><span class="tag">法庭戏</span><span class="tag">社会派</span><span class="tag">台词密集</span></div>
+            <div class="foot"><span>片长 141 分钟</span><span>5.6 万人标记</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/bailuhuayuan31/400/300" width="400" height="300" loading="lazy" alt="白鹭花园正片封面：海边旧别墅与晾在阳台的白色床单">
+            <span class="score">8.0</span>
+          </div>
+          <div class="body">
+            <span class="type">欧洲文艺 · 法国 · 2024</span>
+            <h3>白鹭花园</h3>
+            <p class="desc">三姐妹回到继承的海边老宅处理遗产，故事只发生在四天里。正片 108 分钟，几乎没有配乐，靠环境声与停顿撑住情绪。</p>
+            <div class="tags"><span class="tag">家庭叙事</span><span class="tag">无配乐</span><span class="tag">四天时间</span></div>
+            <div class="foot"><span>片长 108 分钟</span><span>1.9 万人标记</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/tieguiyunshu45/400/300" width="400" height="300" loading="lazy" alt="铁轨与云正片封面：绿皮火车穿过油菜花田">
+            <span class="score">8.3</span>
+          </div>
+          <div class="body">
+            <span class="type">华语剧情 · 2025</span>
+            <h3>铁轨与云</h3>
+            <p class="desc">一名铁路检修工与一个总坐错车的女孩，在三趟列车之间发生的故事。正片 97 分钟，全片实景拍摄，取景地遍及西南山区。</p>
+            <div class="tags"><span class="tag">公路片</span><span class="tag">实景拍摄</span><span class="tag">短时长</span></div>
+            <div class="foot"><span>片长 97 分钟</span><span>3.4 万人标记</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/xingjizhongduan09/400/300" width="400" height="300" loading="lazy" alt="星际中转站正片封面：环形空间站与远处的蓝色行星">
+            <span class="score">7.7</span>
+          </div>
+          <div class="body">
+            <span class="type">动画长片 · 2026</span>
+            <h3>星际中转站</h3>
+            <p class="desc">一个负责给过境飞船加注燃料的少年，决定偷偷跟船离开。正片 104 分钟，2D 手绘为主，结尾有 8 分钟无声段落。</p>
+            <div class="tags"><span class="tag">手绘动画</span><span class="tag">成长题材</span><span class="tag">太空站</span></div>
+            <div class="foot"><span>片长 104 分钟</span><span>2.2 万人标记</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/heisemuchang18/400/300" width="400" height="300" loading="lazy" alt="黑色牧场正片封面：黄昏草原上的围栏与羊群剪影">
+            <span class="score">8.8</span>
+          </div>
+          <div class="body">
+            <span class="type">纪录电影 · 2025</span>
+            <h3>黑色牧场</h3>
+            <p class="desc">跟拍内蒙古一处牧场的四季轮转，全片无解说词。正片 152 分钟，素材累计拍摄三年，是纪录片里少见的完整观察。</p>
+            <div class="tags"><span class="tag">无解说</span><span class="tag">四季跟拍</span><span class="tag">长时长</span></div>
+            <div class="foot"><span>片长 152 分钟</span><span>1.1 万人标记</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/xiufujingdian27/400/300" width="400" height="300" loading="lazy" alt="小城之春修复版正片封面：斑驳老城墙与春日柳枝">
+            <span class="score">9.1</span>
+          </div>
+          <div class="body">
+            <span class="type">修复经典 · 华语 · 4K 重扫</span>
+            <h3>小城之春（4K 修复版）</h3>
+            <p class="desc">1948 年原作经 4K 逐帧修复，正片 93 分钟，补回两处当年被剪的对话。修复版音量重新平衡，旧版中模糊的远景台词现在可辨。</p>
+            <div class="tags"><span class="tag">4K 重扫</span><span class="tag">补回删减</span><span class="tag">黑白经典</span></div>
+            <div class="foot"><span>片长 93 分钟</span><span>8600 人标记</span></div>
+          </div>
+        </article>
+
+      </div>
+      <div class="no-result" id="noResult">没有匹配的片名或类型，换个关键词试试，例如「悬疑」「动画」「2025」。</div>
+    </section>
+
+    <!-- 3 更新动态 -->
+    <section class="block" id="updates">
+      <div class="block-head">
+        <h2>更新动态：近十日上线的正片</h2>
+        <span class="hint">按上线时间倒序</span>
+      </div>
+      <ul class="update-list">
+        <li class="update-item">
+          <span class="ep">正片</span>
+          <div><div class="t"><a href="#picks">雾港三号</a></div><div class="s">1080P 高清版上线，补齐此前缺失的 6 分钟码头对峙段落</div></div>
+          <span class="time">11-29</span>
+        </li>
+        <li class="update-item">
+          <span class="ep">字幕</span>
+          <div><div class="t"><a href="#picks">东京漂流法庭</a></div><div class="s">新增官方中文字幕轨，修正法庭术语翻译 47 处</div></div>
+          <span class="time">11-28</span>
+        </li>
+        <li class="update-item">
+          <span class="ep">重扫</span>
+          <div><div class="t"><a href="#picks">小城之春（4K 修复版）</a></div><div class="s">4K 重扫版替换旧源，画面噪点明显减少</div></div>
+          <span class="time">11-27</span>
+        </li>
+        <li class="update-item">
+          <span class="ep">正片</span>
+          <div><div class="t"><a href="#picks">深水回声</a></div><div class="s">导演版 132 分钟上线，比院线版多 16 分钟水下素材</div></div>
+          <span class="time">11-26</span>
+        </li>
+        <li class="update-item">
+          <span class="ep">新片</span>
+          <div><div class="t">《冬泳俱乐部》</div><div class="s">华语剧情新片入库，正片 111 分钟，冬季题材</div></div>
+          <span class="time">11-25</span>
+        </li>
+        <li class="update-item">
+          <span class="ep">新片</span>
+          <div><div class="t">《第七次搬家》</div><div class="s">日本家庭题材正片上线，片长 124 分钟，含导演访谈彩蛋</div></div>
+          <span class="time">11-24</span>
+        </li>
+        <li class="update-item">
+          <span class="ep">音轨</span>
+          <div><div class="t"><a href="#picks">北纬十六度</a></div><div class="s">新增 5.1 环绕音轨，第三幕长镜头低频重做</div></div>
+          <span class="time">11-23</span>
+        </li>
+        <li class="update-item">
+          <span class="ep">新片</span>
+          <div><div class="t">《港口没有钟》</div><div class="s">欧洲文艺片入库，正片 119 分钟，法语原声配中字</div></div>
+          <span class="time">11-22</span>
+        </li>
+        <li class="update-item">
+          <span class="ep">修复</span>
+          <div><div class="t">《山路弯弯》（2K 修复版）</div><div class="s">1986 年作品修复上线，正片 106 分钟，保留原始颗粒感</div></div>
+          <span class="time">11-21</span>
+        </li>
+        <li class="update-item">
+          <span class="ep">新片</span>
+          <div><div class="t">《熔炉之夜》</div><div class="s">韩国法庭题材正片，片长 137 分钟，建议先看正片再读解析</div></div>
+          <span class="time">11-20</span>
+        </li>
+        <li class="update-item">
+          <span class="ep">动画</span>
+          <div><div class="t"><a href="#picks">星际中转站</a></div><div class="s">国语配音版上线，与原声版并列可选</div></div>
+          <span class="time">11-19</span>
+        </li>
+        <li class="update-item">
+          <span class="ep">纪录</span>
+          <div><div class="t"><a href="#picks">黑色牧场</a></div><div class="s">补充 22 分钟拍摄手记，作为正片外的独立条目</div></div>
+          <span class="time">11-18</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4 分类入口 -->
+    <section class="block" id="cats">
+      <div class="block-head">
+        <h2>分类入口：按类型找正片</h2>
+        <span class="hint">点击进入对应分类列表</span>
+      </div>
+      <div class="cat-grid">
+        <a class="cat" href="#picks"><b>犯罪悬疑</b><span>双线叙事、旧案重启、法庭戏集中地</span><span class="cnt">1,842 部正片</span></a>
+        <a class="cat" href="#picks"><b>华语剧情</b><span>家庭、城乡、职业题材，版本差异较明显</span><span class="cnt">1,570 部正片</span></a>
+        <a class="cat" href="#picks"><b>科幻灾难</b><span>硬科幻与灾难求生，长镜头密度高</span><span class="cnt">1,106 部正片</span></a>
+        <a class="cat" href="#picks"><b>日韩正片</b><span>社会派、家庭题材、法庭辩论三大支线</span><span class="cnt">968 部正片</span></a>
+        <a class="cat" href="#picks"><b>欧洲文艺</b><span>低配乐、长停顿、四天时间结构常见</span><span class="cnt">742 部正片</span></a>
+        <a class="cat" href="#picks"><b>动画长片</b><span>手绘与三维并行，注意配音版本选择</span><span class="cnt">634 部正片</span></a>
+        <a class="cat" href="#picks"><b>纪录电影</b><span>无解说、长期跟拍、素材完整度优先</span><span class="cnt">421 部正片</span></a>
+        <a class="cat" href="#picks"><b>修复经典</b><span>4K 重扫、补回删减、音轨重混</span><span class="cnt">376 部正片</span></a>
+      </div>
+    </section>
+
+    <!-- 5 深度解析 -->
+    <section class="block" id="deep">
+      <div class="block-head">
+        <h2>深度解析：正片版本与类型差异</h2>
+        <span class="hint">约 460 字</span>
+      </div>
+      <div class="article">
+        <h3>一、同一部片子为什么会有三个版本</h3>
+        <p>版本差异主要来自三处：院线发行时长的妥协、导演对节奏的二次判断、以及不同地区的审查删改。以《深水回声》为例，院线版 116 分钟，导演版 132 分钟，多出的 16 分钟几乎全在水下段落，直接影响观众对主角动机的理解。选片时如果只看到片名就点开，很可能错过关键信息。判断方法很简单：看条目是否标注「导演版」「加长版」「未删减」，以及片长数字是否与资料一致。</p>
+        <h3>二、类型差异决定了你的判断标准</h3>
+        <p>不同类型的正片，评价维度完全不同。用错标准，会觉得好片难懂或者烂片好看。</p>
+        <ul>
+          <li><b>犯罪悬疑：</b>看线索是否公平。好的双线叙事会把关键信息给到观众，而不是最后靠一句台词强行解释。</li>
+          <li><b>科幻灾难：</b>看设定是否自洽。长镜头是加分项，但前提是空间关系清晰，否则只是炫技。</li>
+          <li><b>欧洲文艺：</b>看停顿是否有内容。无配乐不等于高级，关键看环境声是否承载情绪。</li>
+          <li><b>纪录电影：</b>看素材跨度与伦理边界。三年跟拍和三个月跟拍，结论的可信度差别很大。</li>
+          <li><b>修复经典：</b>看修复是否克制。把颗粒感磨平、把黑白硬调成彩色，往往破坏原作质感。</li>
+        </ul>
+        <h3>三、正片与「资源」的区别</h3>
+        <p>很多人把「能找到」当成「能看」。一部标注 1080P 的条目，如果音轨缺失、字幕错位、片尾被截断，实际观看价值远低于标清完整版。片库真正需要维护的是版本信息，而不是下载链接数量。对观众来说，最省时间的做法是先确认片长与版本，再决定是否投入两小时。</p>
+        <div class="compare">
+          <div class="col">
+            <h4>院线版</h4>
+            <p>节奏更紧，时长多在 90—120 分钟，适合第一次接触该导演的观众，信息密度高但可能缺少动机铺垫。</p>
+          </div>
+          <div class="col">
+            <h4>导演剪辑版</h4>
+            <p>时长通常多出 15—30 分钟，补回人物背景与次要线索，适合已经看过院线版、想补完理解的观众。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 观影指南 -->
+    <section class="block" id="guide">
+      <div class="block-head">
+        <h2>观影指南：四步决定今晚看哪部</h2>
+        <span class="hint">按内容消费顺序组织</span>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h4>先定时长预算</h4>
+          <p>90 分钟以内选《铁轨与云》《小城之春》，两小时以上再考虑《黑色牧场》《东京漂流法庭》。时长决定你能不能一次看完。</p>
+        </div>
+        <div class="step">
+          <h4>再选类型方向</h4>
+          <p>想被情节推着走，选犯罪悬疑；想安静看人物，选欧洲文艺。类型选错比片子差更影响体验。</p>
+        </div>
+        <div class="step">
+          <h4>核对版本信息</h4>
+          <p>看片长数字、是否标注导演版、字幕是否为官方轨。同一部片子版本不同，观感可能相差一档。</p>
+        </div>
+        <div class="step">
+          <h4>最后看口碑分布</h4>
+          <p>不只看均分，看打分人数。8000 人打 8.8 分，可信度通常高于 300 人打 9.2 分。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 FAQ -->
+    <section class="block" id="faq">
+      <div class="block-head">
+        <h2>常见问答：选片时最常问的六个问题</h2>
+        <span class="hint">点击展开</span>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>正片和预告片、花絮怎么区分？</summary>
+          <div class="ans">最直接看片长：正片通常在 90 分钟以上，预告片在 1—3 分钟，花絮多为 5—20 分钟。其次看条目是否标注完整片长与版本信息，只有片名没有时长的条目，大概率不是完整正片。</div>
+        </details>
+        <details>
+          <summary>第一次接触犯罪悬疑，从哪部开始看比较好？</summary>
+          <div class="ans">建议从《铁轨与云》或《深水回声》院线版入手。前者 97 分钟，结构清晰；后者 116 分钟，节奏偏慢但线索公平。不建议一上来就看导演版，多出的段落容易打断第一次观看的节奏。</div>
+        </details>
+        <details>
+          <summary>导演剪辑版一定比院线版好吗？</summary>
+          <div class="ans">不一定。导演版补回的多是人物背景与次要线索，如果第一次观看就选导演版，可能觉得节奏拖沓。经验做法是：先看院线版建立整体印象，隔一段时间再看导演版补细节。</div>
+        </details>
+        <details>
+          <summary>欧洲文艺片为什么经常没有配乐？</summary>
+          <div class="ans">这是一种创作选择，用环境声与停顿替代音乐引导情绪，让观众自己判断场景含义。判断这类片子好不好，看停顿里是否有信息量，比如窗外的车声、房间的钟表声是否参与叙事。</div>
+        </details>
+        <details>
+          <summary>修复版和原版应该看哪个？</summary>
+          <div class="ans">如果原版画质尚可，优先看原版，保留原始颗粒感与画幅。如果原版存在明显音画不同步或字幕缺失，再选修复版。修复版的价值在于补回删减段落与重新平衡音轨，而不是把画面磨得越干净越好。</div>
+        </details>
+        <details>
+          <summary>纪录电影的片长普遍偏长，怎么判断值不值得看？</summary>
+          <div class="ans">看素材跨度。跟拍三年以上的作品，通常有完整的时间结构，比如《黑色牧场》按四季推进；跟拍几个月的作品，更适合当作专题短片看。另外注意是否标注无解说词，无解说的片子需要观众自己建立上下文。</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 8 评论 -->
+    <section class="block" id="comments">
+      <div class="block-head">
+        <h2>影迷评论：十四条真实观感</h2>
+        <span class="hint">含中性评价</span>
+      </div>
+      <div class="comments">
+        <div class="cmt"><div class="who"><span class="av">林</span><span class="nm">林间旧胶片</span><span class="tm">11-29</span></div><p>《雾港三号》补回的那六分钟很关键，之前看的时候一直觉得码头那段缺了什么，现在对上了。</p></div>
+        <div class="cmt"><div class="who"><span class="av">周</span><span class="nm">周末不加班</span><span class="tm">11-29</span></div><p>《深水回声》导演版我看了两遍，水下那十六分钟确实拖，但第二次看才明白主角为什么不肯上岸。</p></div>
+        <div class="cmt"><div class="who"><span class="av">陈</span><span class="nm">陈默看电影</span><span class="tm">11-28</span></div><p>《东京漂流法庭》台词太密，字幕稍微慢半拍就跟不上。建议用大屏看，手机上看容易走神。</p></div>
+        <div class="cmt"><div class="who"><span class="av">苏</span><span class="nm">苏打水加冰</span><span class="tm">11-28</span></div><p>《白鹭花园》没有配乐是真的，但我看到第三十分钟才发现，说明环境声做得够扎实。</p></div>
+        <div class="cmt"><div class="who"><span class="av">何</span><span class="nm">何处的风</span><span class="tm">11-27</span></div><p>不太喜欢《北纬十六度》第三幕的长镜头，炫技感有点重，空间关系其实没讲清楚。</p></div>
+        <div class="cmt"><div class="who"><span class="av">吴</span><span class="nm">吴记片单</span><span class="tm">11-27</span></div><p>《黑色牧场》152 分钟，我分两次看完的，第二遍反而更入戏。四季轮转那个结构很稳。</p></div>
+        <div class="cmt"><div class="who"><span class="av">郑</span><span class="nm">郑在补片</span><span class="tm">11-26</span></div><p>《小城之春》修复版补回的两处对话，确实是旧版听不清的地方，这次终于对上了。</p></div>
+        <div class="cmt"><div class="who"><span class="av">许</span><span class="nm">许三多的碟</span><span class="tm">11-26</span></div><p>《铁轨与云》97 分钟，很适合工作日晚上看，不占第二天精神。</p></div>
+        <div class="cmt"><div class="who"><span class="av">冯</span><span class="nm">冯七</span><span class="tm">11-25</span></div><p>《星际中转站》国语配音版比原声版弱一点，少年声线偏成熟，建议还是看原声。</p></div>
+        <div class="cmt"><div class="who"><span class="av">邓</span><span class="nm">邓家老片机</span><span class="tm">11-25</span></div><p>修复经典这一类，希望多标清楚是 2K 还是 4K，有时候差别挺大。</p></div>
+        <div class="cmt"><div class="who"><span class="av">曹</span><span class="nm">曹小满</span><span class="tm">11-24</span></div><p>《熔炉之夜》法庭戏节奏比想象中快，137 分钟不算难熬，但结尾有点赶。</p></div>
+        <div class="cmt"><div class="who"><span class="av">彭</span><span class="nm">彭城夜雨</span><span class="tm">11-24</span></div><p>《港口没有钟》法语原声配中字，字幕质量不错，没有出现明显错译。</p></div>
+        <div class="cmt"><div class="who"><span class="av">萧</span><span class="nm">萧山片场</span><span class="tm">11-23</span></div><p>《冬泳俱乐部》111 分钟，冬季题材但拍得不算冷，适合年底看。</p></div>
+        <div class="cmt"><div class="who"><span class="av">范</span><span class="nm">范特西的猫</span><span class="tm">11-23</span></div><p>《第七次搬家》124 分钟，家庭题材里算克制的，没怎么煽情，这点挺难得。</p></div>
+      </div>
+    </section>
+
+    <!-- 9 相关资讯 -->
+    <section class="block" id="news">
+      <div class="block-head">
+        <h2>正片资讯：近一月片库动态</h2>
+        <span class="hint">六条</span>
+      </div>
+      <div class="news">
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/zhengpian-zixun01/600/400" width="600" height="400" loading="lazy" alt="雾港三号高清正片上线资讯配图：雨夜港口集装箱">
+          <div class="nb">
+            <span class="dt">2026-11-29</span>
+            <h4><a href="#picks">《雾港三号》1080P 高清正片上线，补齐码头对峙段落</a></h4>
+            <p>此前版本缺失的 6 分钟关键戏份已补回，正片时长恢复为 128 分钟，字幕同步校对。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/zhengpian-zixun02/600/400" width="600" height="400" loading="lazy" alt="华语犯罪片正片产量上升资讯配图：城市夜景与霓虹灯牌">
+          <div class="nb">
+            <span class="dt">2026-11-27</span>
+            <h4><a href="#deep">华语犯罪片正片产量连续两年上升，双线叙事成主流</a></h4>
+            <p>2026 年入库的犯罪悬疑正片中，采用双时间线结构的作品占比接近四成，导演版发行比例同步提高。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/zhengpian-zixun03/600/400" width="600" height="400" loading="lazy" alt="修复经典正片清单更新资讯配图：老式胶片盘与放映机">
+          <div class="nb">
+            <span class="dt">2026-11-25</span>
+            <h4><a href="#cats">修复经典片单新增 12 部，4K 重扫占比过半</a></h4>
+            <p>本轮修复以 1980 年代华语作品为主，其中三部补回当年删减段落，片长信息已同步更新。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/zhengpian-zixun04/600/400" width="600" height="400" loading="lazy" alt="日韩正片字幕轨更新资讯配图：日式法庭内部走廊">
+          <div class="nb">
+            <span class="dt">2026-11-23</span>
+            <h4><a href="#picks">《东京漂流法庭》官方中文字幕轨上线，术语校订 47 处</a></h4>
+            <p>法庭程序相关用语统一为标准译法，原字幕组版本仍保留可选，方便对照。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/zhengpian-zixun05/600/400" width="600" height="400" loading="lazy" alt="纪录电影片长讨论资讯配图：草原牧场与远景围栏">
+          <div class="nb">
+            <span class="dt">2026-11-21</span>
+            <h4><a href="#comments">纪录电影片长引发讨论，《黑色牧场》152 分钟成话题</a></h4>
+            <p>社区讨论集中在长片是否适合一次看完，多数观众选择分两段观看，并认为四季结构支持这种节奏。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/zhengpian-zixun06/600/400" width="600" height="400" loading="lazy" alt="动画长片配音版本上线资讯配图：手绘风格空间站">
+          <div class="nb">
+            <span class="dt">2026-11-19</span>
+            <h4><a href="#picks">《星际中转站》国语配音版上线，与原声版并列可选</a></h4>
+            <p>配音版时长与画幅一致，片尾无声段落完整保留，观众可按偏好切换音轨。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 10 相关推荐 -->
+    <section class="block" id="reco">
+      <div class="block-head">
+        <h2>相关推荐：延伸方向</h2>
+        <span class="hint">按主题延伸</span>
+      </div>
+      <div class="reco">
+        <a href="#picks">导演剪辑版片单</a>
+        <a href="#picks">双线叙事犯罪片</a>
+        <a href="#picks">水下实拍电影</a>
+        <a href="#picks">无配乐文艺片</a>
+        <a href="#cats">4K 修复经典</a>
+        <a href="#cats">法庭题材正片</a>
+        <a href="#cats">无解说纪录电影</a>
+        <a href="#cats">手绘动画长片</a>
+      </div>
+    </section>
+
+    <!-- 11 补充：热度榜 + 时间线 -->
+    <section class="block" id="rank">
+      <div class="block-head">
+        <h2>热度榜与片库时间线</h2>
+        <span class="hint">第 47 期 · 11 月 29 日</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px" class="rank-wrap">
+        <div class="side-card" style="margin:0">
+          <div class="side-title">本周正片热度榜</div>
+          <ol class="rank-list">
+            <li><div><a href="#picks">雾港三号</a><span class="meta">犯罪悬疑 · 128 分钟 · 8.4</span></div></li>
+            <li><div><a href="#picks">东京漂流法庭</a><span class="meta">日韩正片 · 141 分钟 · 8.6</span></div></li>
+            <li><div><a href="#picks">深水回声</a><span class="meta">犯罪悬疑 · 导演版 132 分钟</span></div></li>
+            <li><div><a href="#picks">北纬十六度</a><span class="meta">科幻灾难 · 134 分钟 · 7.9</span></div></li>
+            <li><div><a href="#picks">黑色牧场</a><span class="meta">纪录电影 · 152 分钟 · 8.8</span></div></li>
+            <li><div><a href="#picks">小城之春（4K）</a><span class="meta">修复经典 · 93 分钟 · 9.1</span></div></li>
+          </ol>
+        </div>
+        <div class="side-card" style="margin:0">
+          <div class="side-title">正片片库时间线</div>
+          <div class="timeline">
+            <div class="tl-item">
+              <span class="yr">2026</span>
+              <h4>版本信息标准化</h4>
+              <p>全部条目补齐片长、画幅、音轨、字幕四项字段，导演版单独建条目。</p>
+            </div>
+            <div class="tl-item">
+              <span class="yr">2025</span>
+              <h4>修复经典频道上线</h4>
+              <p>首批 4K 重扫作品入库，黑白与彩色版本并列可选。</p>
+            </div>
+            <div class="tl-item">
+              <span class="yr">2024</span>
+              <h4>纪录电影专区建立</h4>
+              <p>重点收录长期跟拍作品，标注素材跨度与是否有解说词。</p>
+            </div>
+            <div class="tl-item">
+              <span class="yr">2023</span>
+              <h4>类型频道细化至 38 个</h4>
+              <p>犯罪悬疑拆分为双线叙事、旧案重启、法庭戏三条支线。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 右辅助栏 -->
+  <aside class="side-right" aria-label="辅助信息">
+    <div class="side-card">
+      <div class="side-title">本周热榜</div>
+      <ol class="rank-list">
+        <li><div><a href="#picks">雾港三号</a><span class="meta">8.4 · 犯罪悬疑</span></div></li>
+        <li><div><a href="#picks">东京漂流法庭</a><span class="meta">8.6 · 日韩正片</span></div></li>
+        <li><div><a href="#picks">深水回声</a><span class="meta">8.1 · 导演版</span></div></li>
+        <li><div><a href="#picks">黑色牧场</a><span class="meta">8.8 · 纪录电影</span></div></li>
+        <li><div><a href="#picks">小城之春（4K）</a><span class="meta">9.1 · 修复经典</span></div></li>
+      </ol>
+    </div>
+    <div class="side-card">
+      <div class="side-title">今日更新</div>
+      <ul style="display:flex;flex-direction:column;gap:9px;font-size:13px;color:var(--text-2)">
+        <li><a href="#updates" style="color:var(--text-2)">雾港三号 · 高清版上线</a></li>
+        <li><a href="#updates" style="color:var(--text-2)">东京漂流法庭 · 字幕轨更新</a></li>
+        <li><a href="#updates" style="color:var(--text-2)">冬泳俱乐部 · 新片入库</a></li>
+        <li><a href="#updates" style="color:var(--text-2)">山路弯弯 · 2K 修复上线</a></li>
+      </ul>
+    </div>
+    <div class="side-card">
+      <div class="side-title">选片参考</div>
+      <p style="font-size:12.8px;color:var(--text-3);line-height:1.75;margin:0">优先看片长与版本标注，再看打分人数。8000 人以上的均分通常更稳，300 人打出的高分参考价值有限。</p>
+    </div>
+    <div class="side-card">
+      <div class="side-title">快速入口</div>
+      <nav class="chan-list">
+        <a href="#picks">精选片单</a>
+        <a href="#deep">版本解析</a>
+        <a href="#guide">观影指南</a>
+        <a href="#faq">选片问答</a>
+      </nav>
+    </div>
+  </aside>
+
+</div>
+
+<!-- 页尾 -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="fbrand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="2" y="8" width="44" height="32" rx="7" fill="none" stroke="url(#lg1)" stroke-width="2.4"/>
+          <path d="M2 16h44M2 32h44" stroke="url(#lg1)" stroke-width="1.2" opacity=".55"/>
+          <path d="M20 19.5v9l8-4.5z" fill="url(#lg1)"/>
+        </svg>
+        <b>免费电影大全正片</b>
+      </div>
+      <p>按类型、年份、地区整理完整版电影条目，标注片长、画幅、音轨与字幕信息，帮助观众在投入两小时前做出判断。</p>
+    </div>
+    <div>
+      <h5>片库频道</h5>
+      <ul>
+        <li><a href="#cats">犯罪悬疑</a></li>
+        <li><a href="#cats">华语剧情</a></li>
+        <li><a href="#cats">科幻灾难</a></li>
+        <li><a href="#cats">日韩正片</a></li>
+        <li><a href="#cats">欧洲文艺</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>内容栏目</h5>
+      <ul>
+        <li><a href="#picks">精选片单</a></li>
+        <li><a href="#updates">更新动态</a></li>
+        <li><a href="#deep">深度解析</a></li>
+        <li><a href="#guide">观影指南</a></li>
+        <li><a href="#news">正片资讯</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>帮助与说明</h5>
+      <ul>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#comments">影迷评论</a></li>
+        <li><a href="#rank">热度榜</a></li>
+        <li><a href="#reco">相关推荐</a></li>
+        <li><a href="#overview">片库概览</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>数据说明：片库条目、评分与热度为站内整理示例，版本信息以条目页标注为准。</span>
+    <span>© 2026 免费电影大全正片 · 内容仅供观影参考</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var input = document.getElementById('searchInput');
+  var btn = document.getElementById('searchBtn');
+  var grid = document.getElementById('pickGrid');
+  var noResult = document.getElementById('noResult');
+  if(!grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+
+  function doSearch(){
+    var q = (input.value || '').trim().toLowerCase();
+    if(!q){
+      cards.forEach(function(c){ c.classList.remove('is-hidden'); });
+      noResult.classList.remove('on');
+      return;
+    }
+    var hit = 0;
+    cards.forEach(function(c){
+      var text = c.textContent.toLowerCase();
+      var match = text.indexOf(q) !== -1;
+      c.classList.toggle('is-hidden', !match);
+      if(match) hit++;
+    });
+    noResult.classList.toggle('on', hit === 0);
+  }
+
+  btn.addEventListener('click', doSearch);
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+  input.addEventListener('input', function(){
+    if((input.value || '').trim() === '') doSearch();
+  });
+})();
+</script>
+
+</body>
+                 </html>
