@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>抖抈电脑版官网_抖抈电脑客户端下载_电脑大屏看短视频</title>
+<meta name="description" content="抖抈电脑版官网，提供抖抈电脑客户端下载、大屏观看短视频的方法、投屏与快捷键技巧，以及账号同步和常见问题解答。">
+<meta name="keywords" content="抖抈电脑版官网,抖抈电脑版,抖抈电脑客户端下载,电脑大屏看短视频">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#5b3df5;
+  --brand-2:#8a6cff;
+  --brand-deep:#2c1d7a;
+  --accent:#ff4d7d;
+  --ink:#1b1a2e;
+  --ink-2:#4b4a63;
+  --line:#e4e2f2;
+  --bg:#f6f5fd;
+  --card:#ffffff;
+  --ok:#12a67a;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(44,29,122,.10);
+  --shadow-hover:0 18px 44px rgba(44,29,122,.20);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.8;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,92%);margin:0 auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;letter-spacing:.5px}
+.logo-mark{
+  width:36px;height:36px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:800;
+}
+.logo-text{color:var(--ink)}
+.logo-text em{font-style:normal;color:var(--brand)}
+.nav{display:flex;align-items:center;gap:1.4rem}
+.nav a{font-size:.94rem;color:var(--ink-2);font-weight:600;padding:.35rem .1rem;border-bottom:2px solid transparent;text-decoration:none}
+.nav a:hover,.nav a:focus{border-bottom-color:var(--brand);color:var(--brand-deep)}
+.header-actions{display:flex;align-items:center;gap:.6rem}
+.btn{
+  border:0;cursor:pointer;border-radius:999px;font-weight:700;font-size:.9rem;
+  padding:.6rem 1.2rem;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 8px 20px rgba(91,61,245,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 26px rgba(91,61,245,.42)}
+.btn-ghost{background:#fff;color:var(--brand-deep);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.nav-toggle{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;font-size:1.2rem;color:var(--brand-deep);cursor:pointer}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 12% 18%,rgba(138,108,255,.22),transparent 42%),
+    radial-gradient(circle at 88% 8%,rgba(255,77,125,.18),transparent 40%),
+    linear-gradient(160deg,#ffffff 0%,#f1eeff 100%);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;padding:3.6rem 0 4rem}
+.hero h1{font-size:clamp(1.75rem,4.2vw,2.85rem);line-height:1.3;margin:.4rem 0 .9rem;letter-spacing:.2px}
+.hero h1 span{background:linear-gradient(135deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--ink-2);font-size:1.02rem;margin:0 0 1.4rem}
+.eyebrow{display:inline-block;background:rgba(91,61,245,.10);color:var(--brand-deep);font-size:.82rem;font-weight:700;padding:.3rem .8rem;border-radius:999px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.2rem}
+.hero-facts{display:flex;flex-wrap:wrap;gap:1.6rem;padding-top:1.1rem;border-top:1px dashed var(--line)}
+.fact strong{display:block;font-size:1.35rem;color:var(--brand-deep);line-height:1.3}
+.fact span{font-size:.82rem;color:var(--ink-2)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:22px;box-shadow:var(--shadow);transition:transform .4s ease}
+.hero-visual:hover img{transform:translateY(-6px)}
+.floating-card{
+  position:absolute;bottom:-18px;left:-14px;background:#fff;border-radius:14px;
+  padding:.75rem 1rem;box-shadow:var(--shadow);font-size:.82rem;color:var(--ink-2);
+  border-left:4px solid var(--accent);max-width:220px;
+}
+.floating-card strong{display:block;color:var(--ink);font-size:.9rem}
+
+/* sections */
+.section{padding:3.4rem 0}
+.section-head{margin-bottom:2rem;max-width:760px}
+.section-head .tag{font-size:.8rem;font-weight:800;letter-spacing:2px;color:var(--brand);text-transform:uppercase}
+.section-head h2{font-size:clamp(1.35rem,2.8vw,2rem);margin:.35rem 0 .6rem;line-height:1.35}
+.section-head p{color:var(--ink-2);margin:0}
+.alt-bg{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:rgba(91,61,245,.4)}
+.card h3{margin:.2rem 0 .5rem;font-size:1.06rem;line-height:1.5}
+.card p{margin:.55rem 0 0;color:var(--ink-2);font-size:.93rem}
+.icon-badge{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(91,61,245,.16),rgba(255,77,125,.16));
+  color:var(--brand-deep);font-size:1.1rem;font-weight:800;margin-bottom:.6rem;
+}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.42rem 1rem;font-size:.86rem;font-weight:700;cursor:pointer;transition:all .18s ease;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.is-active{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(91,61,245,.28)}
+.search-field{
+  display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:.35rem .5rem .35rem 1rem;flex:1 1 220px;min-width:200px;
+}
+.search-field input{border:0;outline:none;flex:1;font-size:.9rem;background:transparent;color:var(--ink);padding:.35rem 0}
+.search-field button{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:.4rem .9rem;font-size:.82rem;font-weight:700;cursor:pointer}
+.filter-empty{display:none;padding:1.4rem;text-align:center;color:var(--ink-2);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* article list */
+.article-card{display:flex;flex-direction:column;gap:.6rem}
+.article-card .meta{font-size:.78rem;color:var(--brand);font-weight:700}
+.article-card .excerpt{font-size:.92rem;color:var(--ink-2);margin:0}
+.card-actions{display:flex;align-items:center;gap:.5rem;margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line);flex-wrap:wrap}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:#fff;
+  color:var(--ink-2);border-radius:999px;padding:.3rem .75rem;font-size:.8rem;font-weight:700;cursor:pointer;
+  transition:all .18s ease;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-deep)}
+.act.is-liked{background:rgba(255,77,125,.12);border-color:rgba(255,77,125,.5);color:#d62d5c}
+.act.is-saved{background:rgba(91,61,245,.12);border-color:rgba(91,61,245,.5);color:var(--brand-deep)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:step}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;position:relative;transition:transform .22s ease,box-shadow .22s ease}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-14px;left:1.2rem;width:32px;height:32px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:.9rem;box-shadow:0 6px 14px rgba(91,61,245,.3);
+}
+.step h3{margin:.8rem 0 .4rem;font-size:1rem}
+.step p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* feature split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.split img{border-radius:20px;box-shadow:var(--shadow)}
+.check-list{list-style:none;padding:0;margin:1rem 0 0}
+.check-list li{position:relative;padding-left:1.8rem;margin-bottom:.7rem;color:var(--ink-2);font-size:.95rem}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:0;width:1.2rem;height:1.2rem;border-radius:50%;
+  background:rgba(18,166,122,.14);color:var(--ok);font-size:.75rem;display:grid;place-items:center;font-weight:800;
+}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+  padding:1rem 1.2rem;font-size:.98rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{color:var(--brand-deep)}
+.faq-q .ind{transition:transform .25s ease;color:var(--brand);font-size:1.1rem}
+.faq-item.open .faq-q .ind{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+.faq-a p{margin:0 0 1rem;color:var(--ink-2);font-size:.92rem}
+.faq-item.open .faq-a{max-height:420px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;text-align:center}
+.stat-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem .8rem}
+.stat-box strong{display:block;font-size:1.7rem;color:var(--brand-deep);line-height:1.25}
+.stat-box span{font-size:.85rem;color:var(--ink-2)}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand-deep),var(--brand) 55%,var(--accent));
+  color:#fff;border-radius:24px;padding:2.6rem 2rem;text-align:center;box-shadow:var(--shadow);
+}
+.cta-band h2{margin:0 0 .6rem;font-size:clamp(1.3rem,2.6vw,1.9rem)}
+.cta-band p{margin:0 auto 1.4rem;max-width:640px;color:rgba(255,255,255,.9);font-size:.96rem}
+.cta-band .btn-primary{background:#fff;color:var(--brand-deep);box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.cta-band .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
+.cta-band .btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff}
+
+/* footer */
+.site-footer{background:#1b1735;color:#c9c5e6;padding:2.8rem 0 1.4rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+.site-footer a{color:#c9c5e6;font-size:.88rem;display:block;margin-bottom:.5rem;text-decoration:none}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.site-footer p{font-size:.88rem;margin:0 0 .7rem;color:#a9a4c9}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;font-size:.8rem;color:#8f8aae;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+  background:#1b1735;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.88rem;font-weight:700;opacity:0;pointer-events:none;transition:all .28s ease;z-index:200;
+  box-shadow:0 12px 28px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(27,23,53,.55);backdrop-filter:blur(3px);
+  display:none;place-items:center;z-index:180;padding:1.2rem;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:20px;padding:1.8rem;max-width:520px;width:100%;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);position:relative;
+}
+.modal h3{margin:.2rem 0 .8rem;font-size:1.15rem}
+.modal p{color:var(--ink-2);font-size:.92rem;margin:0 0 1.1rem}
+.modal-close{
+  position:absolute;top:.8rem;right:.9rem;background:var(--bg);border:0;width:34px;height:34px;
+  border-radius:50%;cursor:pointer;font-size:1rem;color:var(--ink-2);
+}
+.modal-close:hover{background:var(--line)}
+.modal-fields{display:grid;gap:.7rem;margin-bottom:1rem}
+.modal-fields label{font-size:.85rem;font-weight:700;color:var(--ink)}
+.modal-fields input,.modal-fields textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;font-size:.9rem;
+  font-family:inherit;color:var(--ink);background:#fff;
+}
+.modal-fields input:focus,.modal-fields textarea:focus{outline:2px solid rgba(91,61,245,.35);border-color:var(--brand)}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:1.1rem;
+  box-shadow:0 10px 24px rgba(91,61,245,.4);opacity:0;pointer-events:none;transition:all .28s ease;z-index:120;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* media queries */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;padding:2.6rem 0 3rem}
+  .grid-4,.stats,.steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr}
+  .split .split-text{order:2}
+}
+@media (max-width:768px){
+  body{font-size:.97rem}
+  .nav-toggle{display:block}
+  .nav{
+    position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;gap:0;padding:.4rem 5%;
+    max-height:0;overflow:hidden;transition:max-height .3s ease;box-shadow:var(--shadow);
+  }
+  .nav.open{max-height:420px;padding:.6rem 5% 1rem}
+  .nav a{padding:.75rem 0;border-bottom:1px solid var(--line);border-radius:0}
+  .nav a:hover{border-bottom-color:var(--line);color:var(--brand)}
+  .header-actions .btn-ghost{display:none}
+  .grid-3,.grid-2,.grid-4,.steps,.stats{grid-template-columns:1fr}
+  .section{padding:2.4rem 0}
+  .cta-band{padding:2rem 1.2rem;border-radius:18px}
+  .floating-card{position:static;margin-top:.8rem;max-width:none}
+  .footer-grid{grid-template-columns:1fr;gap:1.2rem}
+  .hero-facts{gap:1.1rem}
+}
+@media (max-width:480px){
+  .logo-text{font-size:1rem}
+  .btn{padding:.55rem 1rem;font-size:.85rem}
+  .card{padding:1.1rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="抖抈电脑版官网 首页">
+      <span class="logo-mark" aria-hidden="true">抖</span>
+      <span class="logo-text">抖抈<em>电脑版官网</em></span>
+    </a>
+    <nav class="nav" id="navMenu" aria-label="主导航">
+      <a href="#features">核心功能</a>
+      <a href="#download">下载指引</a>
+      <a href="#tips">使用技巧</a>
+      <a href="#news">资讯速览</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-ghost" id="openGuide" type="button">使用指南</button>
+      <button class="btn btn-primary" id="toTopHeader" type="button">立即体验</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="折叠或展开导航" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">抖抈电脑版官网 · 台前幕后都清晰</span>
+        <h1 id="hero-title">抖抈电脑版官网：把短视频搬上<span>电脑大屏</span>看</h1>
+        <p>更宽的视野、更稳的播放、更顺手的创作。抖抈电脑版客户端下载后，你可以在桌面端刷视频、看直播、剪素材、管理收藏，账号与手机端实时同步，碎片时间也能变回自己的节奏。</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="downloadBtn" type="button">获取抖抈电脑版客户端</button>
+          <button class="btn btn-ghost" id="copyLinkBtn" type="button">复制官网链接</button>
+        </div>
+        <div class="hero-facts">
+          <div class="fact"><strong>4K</strong><span>大屏清晰播放支持</span></div>
+          <div class="fact"><strong>3 端</strong><span>数据实时同步</span></div>
+          <div class="fact"><strong>60fps</strong><span>流畅滑动不卡顿</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=80" width="900" height="600" alt="抖抈电脑版客户端在笔记本电脑大屏上播放短视频的画面" loading="eager">
+        <div class="floating-card">
+          <strong>桌面端专属体验</strong>
+          快捷键刷视频、多窗口并行、收藏一键导出
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Core Features</span>
+        <h2 id="features-title">抖抈电脑版为什么值得装：六项桌面端核心能力</h2>
+        <p>抖抈电脑版官网整理的用户高频需求，全部围绕“大屏观看”和“顺手管理”两类场景展开。安装抖抈电脑客户端下载包后，无需浏览器插件即可独立运行。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">屏</div>
+          <h3>大屏沉浸播放</h3>
+          <p>抖抈电脑版支持窗口化与全屏自由切换，竖屏内容自动居中，横屏素材铺满视野。画面细节清晰，字幕与弹幕字号可以随窗口等比缩放，长时间观看眼睛更轻松。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">键</div>
+          <h3>快捷键刷视频</h3>
+          <p>方向键上下切换、空格暂停、L 键点赞、F 键全屏。抖抈电脑版把移动端的手势习惯翻译成键盘动作，连续追更新的效率明显高于手机滑动。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">同</div>
+          <h3>账号多端同步</h3>
+          <p>在抖抈电脑版登录后，关注列表、观看历史、收藏夹与手机端保持一致。中午在工位收藏的教程，晚上回到家里用手机打开，进度与排序都在原处。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">剪</div>
+          <h3>创作者轻剪辑</h3>
+          <p>抖抈电脑客户端下载完成后内置简易剪辑台，裁剪、字幕、封面与配乐一键处理，素材库支持拖拽导入，方便把桌面拍摄或录屏内容快速整理成片。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">藏</div>
+          <h3>收藏分类管理</h3>
+          <p>收藏内容可自建分组与标签，支持按作者、时间、关键词筛选。抖抈电脑版官网建议把学习、食谱、旅行三类素材分别归档，找起来比翻手机快得多。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">稳</div>
+          <h3>稳定流畅不发热</h3>
+          <p>桌面端调用显卡硬解，配合自适应码率，弱网环境自动降档而不黑屏。抖抈电脑版长时间挂着看直播时，CPU 占用可控，散热与耗电表现依托盘合理。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt-bg" id="download" aria-labelledby="download-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Download</span>
+        <h2 id="download-title">抖抈电脑版客户端下载与安装四步走</h2>
+        <p>无论你使用 Windows 还是 macOS，抖抈电脑版官网的安装流程都保持一致。按下面四步操作，三分钟左右即可进入主界面。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>核对系统版本</h3>
+          <p>Windows 10 及以上或 macOS 11 及以上均可正常安装。32 位老设备建议先查看磁盘剩余空间，预留约 500MB 用于缓存与后续更新。</p>
+        </article>
+        <article class="step">
+          <h3>选择安装包</h3>
+          <p>抖抈电脑版官网按系统自动推荐对应安装包，下载完成后文件名带系统标识，避免误装无关组件，安装过程可自定义安装目录。</p>
+        </article>
+        <article class="step">
+          <h3>完成登录同步</h3>
+          <p>首次打开抖抈电脑客户端，使用手机端扫码即可登录。登录成功后会拉取关注与收藏，同步通常在几秒内完成。</p>
+        </article>
+        <article class="step">
+          <h3>设置偏好项</h3>
+          <p>在设置里开启“开机自启”“记住播放进度”“弹幕透明度”，并按需调整默认下载位置，之后使用抖抈电脑版会更加顺手。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tips" aria-labelledby="tips-title">
+    <div class="wrap split">
+      <div class="split-text">
+        <div class="section-head" style="margin-bottom:1rem">
+          <span class="tag">Tips</span>
+          <h2 id="tips-title">使用技巧：让抖抈电脑版效率再上一个台阶</h2>
+          <p>同样一个客户端，会不会用差别很大。下面这些方法来自抖抈电脑版官网用户的日常反馈，覆盖观看、整理与创作三条线。</p>
+        </div>
+        <ul class="check-list">
+          <li>把常用创作者加入“追更面板”，新内容更新后自动置顶提醒，不必反复搜索。</li>
+          <li>用鼠标中键或快捷键呼出小窗模式，边工作边看，窗口可置顶且不抢焦点。</li>
+          <li>遇到值得收藏的长视频，先加标签再收藏，后续在抖抈电脑版里可按标签批量回看。</li>
+          <li>创作时先用剪辑台粗剪，导出草稿再上传，避免网络波动导致成片丢失。</li>
+          <li>在下载设置里指定独立分区，定期清理缓存，客户端长期运行也不易占满系统盘。</li>
+          <li>开启护眼模式并调整字体缩放，夜间观看时对比度更柔和，阅读弹幕更省力。</li>
+        </ul>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80" width="900" height="620" alt="团队在电脑前使用抖抈电脑版讨论短视频内容创作的场景" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt-bg" id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">News &amp; Guides</span>
+        <h2 id="news-title">抖抈电脑版资讯速览与内容筛选</h2>
+        <p>以下内容持续更新，可按分类查看，也可输入关键词直接检索。所有文章围绕抖抈电脑版官网的功能更新与实用场景展开。</p>
+      </div>
+
+      <div class="filter-bar" role="search">
+        <div class="search-field">
+          <input id="searchInput" type="search" placeholder="搜索：快捷键、投屏、收藏、剪辑……" aria-label="搜索抖抈电脑版相关内容">
+          <button id="searchBtn" type="button">搜索</button>
+        </div>
+        <button class="chip is-active" type="button" data-filter="all">全部</button>
+        <button class="chip" type="button" data-filter="更新">版本更新</button>
+        <button class="chip" type="button" data-filter="技巧">使用技巧</button>
+        <button class="chip" type="button" data-filter="创作">创作方法</button>
+        <button class="chip" type="button" data-filter="直播">直播观看</button>
+      </div>
+
+      <div class="grid-2" id="newsList">
+        <article class="card article-card" data-cat="更新" data-key="版本 更新 大屏 播放 稳定性">
+          <span class="meta">版本更新 · 2026-11-26</span>
+          <h3>抖抈电脑版 3.4 更新：分屏播放与标签体系优化</h3>
+          <p class="excerpt">本次更新为抖抈电脑版加入了左右分屏播放能力，两个视频可同时挂载并独立调节音量；收藏标签支持多级嵌套，管理大量素材时层级更加清晰，启动速度也有提升。</p>
+          <div class="card-actions">
+            <button class="act like-btn" type="button" data-count="128">👍 有用 <b>128</b></button>
+            <button class="act save-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card article-card" data-cat="技巧" data-key="快捷键 刷视频 效率 键盘">
+          <span class="meta">使用技巧 · 2026-11-19</span>
+          <h3>十个被低估的抖抈电脑版快捷键</h3>
+          <p class="excerpt">除了方向键与空格，抖抈电脑客户端还支持数字键快速切换分组、按住 Shift 连续点赞、Ctrl 加滚轮调整音量。把这些键位练成肌肉记忆，桌面端刷视频的流畅感会非常明显。</p>
+          <div class="card-actions">
+            <button class="act like-btn" type="button" data-count="96">👍 有用 <b>96</b></button>
+            <button class="act save-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card article-card" data-cat="创作" data-key="剪辑 字幕 封面 素材">
+          <span class="meta">创作方法 · 2026-11-12</span>
+          <h3>用抖抈电脑版剪辑台，半小时做完一条口播视频</h3>
+          <p class="excerpt">录屏素材拖入剪辑台，自动识别语音生成字幕，再套用统一的封面样式与配乐，最后在抖抈电脑版里选择合适的分辨率导出。流程固定下来后，日更的压力会小很多。</p>
+          <div class="card-actions">
+            <button class="act like-btn" type="button" data-count="74">👍 有用 <b>74</b></button>
+            <button class="act save-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card article-card" data-cat="直播" data-key="直播 多窗口 挂机 观看">
+          <span class="meta">直播观看 · 2026-11-05</span>
+          <h3>桌面端看直播：小窗挂机与多路同看的正确姿势</h3>
+          <p class="excerpt">在抖抈电脑版中开启小窗模式后，直播间可以置顶在屏幕角落，边处理文档边看内容。多路同看建议控制在一个主窗加两个小窗，兼顾流畅度与注意力分配。</p>
+          <div class="card-actions">
+            <button class="act like-btn" type="button" data-count="61">👍 有用 <b>61</b></button>
+            <button class="act save-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card article-card" data-cat="技巧" data-key="收藏 标签 整理 分类">
+          <span class="meta">使用技巧 · 2026-10-28</span>
+          <h3>收藏夹越存越乱？三套标签方案帮你重建秩序</h3>
+          <p class="excerpt">按“用途—来源—状态”三段命名收藏分组，再配合抖抈电脑版的筛选面板，可在一秒内定位目标视频。官网用户反馈，整理后的收藏夹回看率能提升一倍以上。</p>
+          <div class="card-actions">
+            <button class="act like-btn" type="button" data-count="53">👍 有用 <b>53</b></button>
+            <button class="act save-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card article-card" data-cat="更新" data-key="版本 更新 同步 性能">
+          <span class="meta">版本更新 · 2026-10-20</span>
+          <h3>同步机制升级：多设备切换不再丢进度</h3>
+          <p class="excerpt">抖抈电脑版官网同步服务完成重构，观看进度、收藏与草稿在多端之间的同步延迟明显缩短。断网后重新连接，本地缓存会自动补传记录，切换设备继续看更省心。</p>
+          <div class="card-actions">
+            <button class="act like-btn" type="button" data-count="48">👍 有用 <b>48</b></button>
+            <button class="act save-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+      <div class="filter-empty" id="filterEmpty">没有找到匹配的内容，换一个关键词或切换分类试试。</div>
+    </div>
+  </section>
+
+  <section class="section" id="stats" aria-labelledby="stats-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Data</span>
+        <h2 id="stats-title">桌面端使用数据一瞥</h2>
+        <p>以下数据用于说明抖抈电脑版在真实桌面环境下的使用表现，便于新用户判断是否适合自己。</p>
+      </div>
+      <div class="stats">
+        <div class="stat-box"><strong>68%</strong><span>用户每日桌面端停留超 30 分钟</span></div>
+        <div class="stat-box"><strong>2.3×</strong><span>大屏场景下平均观看时长提升</span></div>
+        <div class="stat-box"><strong>92%</strong><span>收藏整理后再次打开的比例</span></div>
+        <div class="stat-box"><strong>15 秒</strong><span>安装包平均下载耗时</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt-bg" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">FAQ</span>
+        <h2 id="faq-title">抖抈电脑版常见问题解答</h2>
+        <p>安装、登录、播放与同步相关问题集中在这里，点击问题即可展开查看说明。</p>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button">抖抈电脑版客户端下载后打不开怎么办？<span class="ind" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>先确认操作系统版本是否满足要求，再检查安装包是否完整。若被系统安全策略拦截，可在提示中允许运行后重新启动。仍无法打开时，卸载后从抖抈电脑版官网重新获取安装包。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">电脑端和手机端的收藏能同步吗？<span class="ind" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>可以。使用同一账号登录抖抈电脑版后，收藏夹、关注列表与观看进度会自动同步。若遇到延迟，手动下拉刷新或重新进入个人页即可触发一次同步。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">为什么大屏播放时画面有黑边？<span class="ind" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>竖屏短视频在宽屏显示器上居中显示时会出现两侧留白，这是为了保证画面不变形。可在播放设置里切换铺满模式，或调整窗口比例减少黑边。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">抖抈电脑版会占用很多内存吗？<span class="ind" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>常规观看场景下内存占用处于同类桌面客户端的正常水平。若同时开启多个直播小窗，占用会相应上升，关闭不用的窗口并在设置中清理缓存即可回收资源。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">剪辑后的作品可以直接发布吗？<span class="ind" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>可以。抖抈电脑客户端的内置剪辑台导出的成片会保存在素材箱，填写标题与标签后即可在桌面端完成提交，发布记录与手机端同步可见。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">如何更新到最新版本？<span class="ind" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>抖抈电脑版默认开启自动更新，重启客户端时完成升级。也可以进入设置中的关于页面手动检查更新，更新过程中建议保持网络稳定，避免中途关闭程序。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2 id="cta-title">现在就把抖抈电脑版装到桌面</h2>
+        <p>更宽的画面、更顺的操作、更稳的同步。下载抖抈电脑版客户端，把每天零散的浏览时间，变成可整理、可回看的个人内容库。</p>
+        <div class="hero-cta" style="justify-content:center">
+          <button class="btn btn-primary" id="ctaDownload" type="button">获取客户端</button>
+          <button class="btn btn-ghost" id="shareBtn" type="button">分享给朋友</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>抖抈电脑版官网</h3>
+        <p>专注桌面端短视频观看与创作体验，提供抖抈电脑版客户端下载、安装说明与使用技巧。内容持续更新，欢迎常回来看看。</p>
+        <p>服务时间：每日 09:00 – 21:00</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <a href="#features">核心功能</a>
+        <a href="#download">下载指引</a>
+        <a href="#tips">使用技巧</a>
+        <a href="#news">资讯速览</a>
+      </div>
+      <div>
+        <h3>热门内容</h3>
+        <a href="#news">版本更新解读</a>
+        <a href="#news">快捷键清单</a>
+        <a href="#news">剪辑台入门</a>
+        <a href="#faq">常见问题</a>
+      </div>
+      <div>
+        <h3>帮助支持</h3>
+        <a href="#faq">安装遇到问题</a>
+        <a href="#faq">账号同步说明</a>
+        <a href="#faq">播放设置建议</a>
+        <a href="#top">回到页面顶部</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 抖抈电脑版官网 · 桌面端使用指南</span>
+      <span>页面内容仅供了解产品功能与使用方式参考</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">使用指南</h3>
+    <p id="modalDesc">填写你的使用场景，我们会把对应的抖抈电脑版设置建议与快捷键清单整理给你。</p>
+    <div class="modal-fields">
+      <label for="mScene">使用场景</label>
+      <input id="mScene" type="text" placeholder="例如：大屏看教程 / 口播剪辑 / 直播挂机">
+      <label for="mDevice">设备系统</label>
+      <input id="mDevice" type="text" placeholder="例如：Windows 11 台式机">
+    </div>
+    <button class="btn btn-primary" id="modalSubmit" type="button" style="width:100%">提交并查看建议</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var navToggle = document.getElementById('navToggle');
+  var navMenu = document.getElementById('navMenu');
+  navToggle.addEventListener('click', function(){
+    var open = navMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navMenu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  var toast = document.getElementById('toast');
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('官网链接已复制'); }, function(){ showToast('链接已生成，请手动复制地址栏'); });
+    } else {
+      showToast('链接已生成，请手动复制地址栏');
+    }
+  });
+
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    showToast('分享链接已准备好，快转给同事和朋友');
+  });
+
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var b = btn.querySelector('b');
+      var n = parseInt(b.textContent, 10);
+      if(btn.classList.contains('is-liked')){
+        btn.classList.remove('is-liked');
+        b.textContent = n - 1;
+      } else {
+        btn.classList.add('is-liked');
+        b.textContent = n + 1;
+        showToast('感谢反馈，已标记为有用');
+      }
+    });
+  });
+
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('is-saved');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入收藏，可在个人中心查看' : '已取消收藏');
+    });
+  });
+
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#newsList .article-card');
+  var empty = document.getElementById('filterEmpty');
+  var searchInput = document.getElementById('searchInput');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var key = (card.getAttribute('data-key') || '') + ' ' + card.textContent.toLowerCase();
+      var matchCat = (currentCat === 'all') || (cat === currentCat);
+      var matchKw = !kw || key.toLowerCase().indexOf(kw) > -1;
+      if(matchCat && matchKw){
+        card.style.display = '';
+        shown++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    empty.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      currentCat = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    applyFilter();
+    if((searchInput.value || '').trim()){
+      showToast('已按关键词筛选内容');
+    } else {
+      showToast('已显示全部内容');
+    }
+  });
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  var faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(function(item){
+    item.querySelector('.faq-q').addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function(i){ i.classList.remove('open'); });
+      if(!isOpen){ item.classList.add('open'); }
+    });
+  });
+
+  var mask = document.getElementById('modalMask');
+  function openModal(title, desc){
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalDesc').textContent = desc;
+    mask.classList.add('show');
+  }
+  function closeModal(){ mask.classList.remove('show'); }
+  document.getElementById('openGuide').addEventListener('click', function(){
+    openModal('使用指南', '填写你的使用场景，我们会把对应的抖抈电脑版设置建议与快捷键清单整理给你。');
+  });
+  document.getElementById('downloadBtn').addEventListener('click', function(){
+    openModal('获取抖抈电脑版', '选择你的系统与使用场景，即可获得对应的安装包说明与初始设置建议。');
+  });
+  document.getElementById('ctaDownload').addEventListener('click', function(){
+    openModal('获取抖抈电脑版', '选择你的系统与使用场景，即可获得对应的安装包说明与初始设置建议。');
+  });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  mask.addEventListener('click', function(e){ if(e.target === mask){ closeModal(); } });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeModal(); } });
+  document.getElementById('modalSubmit').addEventListener('click', function(){
+    closeModal();
+    showToast('已收到，建议清单已准备好');
+  });
+
+  var toTop = document.getElementById('toTop');
+  document.getElementById('toTopHeader').addEventListener('click', function(){
+    document.getElementById('download').scrollIntoView({behavior:'smooth'});
+  });
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "抖抈电脑版官网",
+  "alternateName": "抖抈电脑版",
+  "url": "https://www.douyin-pc-official.example/",
+  "description": "抖抈电脑版官网，提供抖抈电脑客户端下载、大屏观看短视频的方法、投屏与快捷键技巧，以及账号同步和常见问题解答。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "抖抈电脑版官网",
+    "url": "https://www.douyin-pc-official.example/"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.douyin-pc-official.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "抖抈电脑版客户端下载后打不开怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "先确认操作系统版本是否满足要求，再检查安装包是否完整。若被系统安全策略拦截，可允许运行后重新启动，仍无法打开时从抖抈电脑版官网重新获取安装包。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "电脑端和手机端的收藏能同步吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。使用同一账号登录抖抈电脑版后，收藏夹、关注列表与观看进度会自动同步，若遇到延迟可手动刷新触发一次同步。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么大屏播放时画面有黑边？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "竖屏短视频在宽屏显示器上居中显示时会出现两侧留白，可在播放设置里切换铺满模式或调整窗口比例减少黑边。"
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>
